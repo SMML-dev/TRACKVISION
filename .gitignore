@@ -62,3 +62,7 @@ data/raw/PennFudanPed/
 .agents/
 
 .agents/
+
+!outputs/ablation_study/kmeans_seed_stability.csv
+!outputs/ablation_study/kmeans_seed_ranges.csv
+!outputs/ablation_study/kmeans_seed_stability_report.txt

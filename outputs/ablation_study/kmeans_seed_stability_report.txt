@@ -1,0 +1,38 @@
+TRACKVISION - K-MEANS SEED STABILITY ANALYSIS
+=================================================================
+
+Experimental design:
+- Fixed Penn-Fudan test split, seed 42.
+- 27 test images.
+- K-means random seeds: 11, 22 and 33.
+- Five preprocessing configurations.
+- No new model inference was performed.
+
+Seed-specific results:
+preprocessing seed  images  Dice_mean  Dice_std  IoU_mean  IoU_std  Hausdorff_mean  Hausdorff_std
+        clahe   11      27    0.31928   0.16456   0.20152  0.12346       234.59815       74.85917
+        clahe   22      27    0.32295   0.16605   0.20431  0.12410       232.98464       74.11540
+        clahe   33      27    0.31822   0.16611   0.20096  0.12440       234.03898       74.56426
+full_pipeline   11      27    0.31560   0.15645   0.19777  0.11718       232.40753       74.31463
+full_pipeline   22      27    0.29390   0.16483   0.18348  0.12156       234.05511       75.00070
+full_pipeline   33      27    0.31049   0.15582   0.19409  0.11702       233.73677       74.93383
+       median   11      27    0.27675   0.18347   0.17457  0.13744       225.53515       72.20400
+       median   22      27    0.27884   0.18443   0.17610  0.13781       225.35829       72.52337
+       median   33      27    0.26808   0.19091   0.16976  0.14219       225.28964       72.37000
+          raw   11      27    0.26762   0.18648   0.16866  0.13802       225.54321       72.31837
+          raw   22      27    0.28192   0.18628   0.17852  0.13934       224.28728       72.77413
+          raw   33      27    0.28051   0.18540   0.17741  0.13862       224.93929       72.49454
+      unsharp   11      27    0.27277   0.19179   0.17303  0.14239       225.78739       72.64611
+      unsharp   22      27    0.28194   0.18722   0.17866  0.13980       224.99988       72.92351
+      unsharp   33      27    0.28572   0.18046   0.18039  0.13636       226.53666       74.02873
+
+Between-seed ranges:
+preprocessing  Dice_seed_min  Dice_seed_max  Dice_seed_range  IoU_seed_min  IoU_seed_max  IoU_seed_range  Hausdorff_seed_min  Hausdorff_seed_max  Hausdorff_seed_range
+        clahe        0.31822        0.32295          0.00473       0.20096       0.20431         0.00335           232.98464           234.59815               1.61350
+full_pipeline        0.29390        0.31560          0.02170       0.18348       0.19777         0.01429           232.40753           234.05511               1.64757
+       median        0.26808        0.27884          0.01075       0.16976       0.17610         0.00634           225.28964           225.53515               0.24551
+          raw        0.26762        0.28192          0.01430       0.16866       0.17852         0.00986           224.28728           225.54321               1.25593
+      unsharp        0.27277        0.28572          0.01295       0.17303       0.18039         0.00736           224.99988           226.53666               1.53678
+
+Interpretation:
+The seed ranges describe variation in the mean test-set metrics caused by changing the K-means random seed. They are descriptive stability measurements, not confidence intervals or statistical significance tests.
