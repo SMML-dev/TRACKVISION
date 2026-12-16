@@ -1,6 +1,6 @@
-# TRACKVISION
+﻿# TRACKVISION
 
-**A Real-Time Pedestrian Segmentation and Multi-Object Tracking System with Classical Image-Processing Baselines**
+**Real-time multi-person detection, segmentation and tracking with computer vision**
 
 TRACKVISION is a computer vision research and engineering prototype that combines classical image processing, pedestrian segmentation, multi-object tracking, and experimental evaluation.
 
@@ -8,7 +8,7 @@ The project includes a Streamlit application for video analysis, classical and d
 
 ## Research question
 
-**How do classical image-enhancement techniques affect pedestrian segmentation quality compared with classical segmentation algorithms and a pretrained deep-learning segmentation model?**
+**How do classical image-enhancement techniques affect pedestrian segmentation and tracking under challenging conditions?**
 
 A secondary engineering investigation compares ByteTrack and BoT-SORT under identical video-processing settings. This is a diagnostic comparison, not a formal tracking benchmark.
 
@@ -145,8 +145,8 @@ The expected original dataset structure is:
 
 ```text
 PennFudanPed/
-├── PNGImages/
-└── PedMasks/
+â”œâ”€â”€ PNGImages/
+â””â”€â”€ PedMasks/
 ```
 
 The preparation process creates the standardized dataset and a fixed split manifest.
@@ -194,8 +194,8 @@ Main outputs:
 
 ```text
 outputs/
-├── segmentation_benchmark.csv
-└── segmentation_benchmark_summary.csv
+â”œâ”€â”€ segmentation_benchmark.csv
+â””â”€â”€ segmentation_benchmark_summary.csv
 ```
 
 The per-image CSV contains individual measurements. The summary CSV contains aggregated results.
@@ -220,9 +220,9 @@ Main outputs:
 
 ```text
 outputs/ablation_study/
-├── ablation_summary.csv
-├── ablation_per_image.csv
-└── ablation_report.txt
+â”œâ”€â”€ ablation_summary.csv
+â”œâ”€â”€ ablation_per_image.csv
+â””â”€â”€ ablation_report.txt
 ```
 
 Generate the ablation figures:
@@ -259,9 +259,9 @@ Outputs:
 
 ```text
 outputs/ablation_study/
-├── kmeans_seed_stability.csv
-├── kmeans_seed_ranges.csv
-└── kmeans_seed_stability_report.txt
+â”œâ”€â”€ kmeans_seed_stability.csv
+â”œâ”€â”€ kmeans_seed_ranges.csv
+â””â”€â”€ kmeans_seed_stability_report.txt
 ```
 
 The seed-stability experiment evaluates three K-means initializations on the same 27 test images. It does not represent three independent dataset splits or three repeated runs of every segmentation method.
@@ -337,43 +337,43 @@ python scripts/webcam_tracking.py --tracker botsort.yaml --median --clahe --shar
 
 ```text
 TRACKVISION/
-│
-├── app.py
-├── requirements.txt
-├── README.md
-│
-├── trackvision/
-│   ├── processing.py
-│   ├── segmentation.py
-│   ├── metrics.py
-│   ├── tracking.py
-│   └── dataset.py
-│
-├── scripts/
-│   ├── download_pennfudan.py
-│   ├── benchmark_segmentation.py
-│   ├── run_ablation_study.py
-│   ├── plot_ablation_results.py
-│   ├── analyze_seed_stability.py
-│   ├── visualize_error_analysis.py
-│   ├── compare_trackers.py
-│   └── webcam_tracking.py
-│
-├── docs/
-│   ├── course_alignment.md
-│   ├── research_proposal.md
-│   ├── dataset_card.md
-│   └── defense_notes.md
-│
-├── data/
-│   └── pennfudan/
-│       └── splits_seed42.csv
-│
-└── outputs/
-    ├── segmentation_benchmark.csv
-    ├── segmentation_benchmark_summary.csv
-    ├── ablation_study/
-    └── error_analysis/
+â”‚
+â”œâ”€â”€ app.py
+â”œâ”€â”€ requirements.txt
+â”œâ”€â”€ README.md
+â”‚
+â”œâ”€â”€ trackvision/
+â”‚   â”œâ”€â”€ processing.py
+â”‚   â”œâ”€â”€ segmentation.py
+â”‚   â”œâ”€â”€ metrics.py
+â”‚   â”œâ”€â”€ tracking.py
+â”‚   â””â”€â”€ dataset.py
+â”‚
+â”œâ”€â”€ scripts/
+â”‚   â”œâ”€â”€ download_pennfudan.py
+â”‚   â”œâ”€â”€ benchmark_segmentation.py
+â”‚   â”œâ”€â”€ run_ablation_study.py
+â”‚   â”œâ”€â”€ plot_ablation_results.py
+â”‚   â”œâ”€â”€ analyze_seed_stability.py
+â”‚   â”œâ”€â”€ visualize_error_analysis.py
+â”‚   â”œâ”€â”€ compare_trackers.py
+â”‚   â””â”€â”€ webcam_tracking.py
+â”‚
+â”œâ”€â”€ docs/
+â”‚   â”œâ”€â”€ course_alignment.md
+â”‚   â”œâ”€â”€ research_proposal.md
+â”‚   â”œâ”€â”€ dataset_card.md
+â”‚   â””â”€â”€ defense_notes.md
+â”‚
+â”œâ”€â”€ data/
+â”‚   â””â”€â”€ pennfudan/
+â”‚       â””â”€â”€ splits_seed42.csv
+â”‚
+â””â”€â”€ outputs/
+    â”œâ”€â”€ segmentation_benchmark.csv
+    â”œâ”€â”€ segmentation_benchmark_summary.csv
+    â”œâ”€â”€ ablation_study/
+    â””â”€â”€ error_analysis/
 ```
 
 Generated files and locally downloaded datasets may not all be present in a fresh clone. The README and `.gitignore` explain which artifacts are intended to be version-controlled.
@@ -432,10 +432,10 @@ Do not commit virtual environments, downloaded model weights, raw datasets, or p
 3. Zhang, Y., et al. (2022). *ByteTrack: Multi-Object Tracking by Associating Every Detection Box.* ECCV. https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136820001.pdf
 4. Aharon, N., et al. (2022). *BoT-SORT: Robust Associations Multi-Pedestrian Tracking.* https://arxiv.org/abs/2206.14651
 5. Ultralytics. *YOLO11 Documentation.* https://docs.ultralytics.com/models/yolo11
-6. PyTorch. *TorchVision Object Detection Finetuning Tutorial — Penn-Fudan Dataset.* https://docs.pytorch.org/tutorials/intermediate/torchvision_tutorial.html
+6. PyTorch. *TorchVision Object Detection Finetuning Tutorial â€” Penn-Fudan Dataset.* https://docs.pytorch.org/tutorials/intermediate/torchvision_tutorial.html
 
 **Licensing:** Review the current Ultralytics software and model licensing terms before redistributing the software or using it commercially.
 
 ---
 
-**TRACKVISION — Computer Vision and Image Processing Project**
+**TRACKVISION â€” Computer Vision and Image Processing Project**

@@ -1,0 +1,21 @@
+method,preprocessing,Dice_mean,IoU_mean,Hausdorff_mean_px
+Otsu,raw,0.2609,0.15958,237.83997
+Otsu,median,0.24928,0.15256,237.89666
+Otsu,clahe,0.30862,0.1903,243.60165
+Otsu,unsharp,0.26109,0.15975,237.87066
+Otsu,full_pipeline,0.29022,0.1776,243.56239
+Watershed,raw,0.19182,0.11987,241.73693
+Watershed,median,0.18219,0.11225,235.61485
+Watershed,clahe,0.26426,0.16223,227.9493
+Watershed,unsharp,0.18977,0.1181,241.69689
+Watershed,full_pipeline,0.23809,0.14546,236.67873
+K-means,raw,0.27669,0.17487,224.92326
+K-means,median,0.27456,0.17348,225.39436
+K-means,clahe,0.32015,0.20226,233.87392
+K-means,unsharp,0.28015,0.17736,225.77465
+K-means,full_pipeline,0.30666,0.19178,233.39981
+YOLO11n-seg (person),raw,0.88771,0.80463,61.28568
+YOLO11n-seg (person),median,0.88972,0.80751,60.88282
+YOLO11n-seg (person),clahe,0.88935,0.807,56.44462
+YOLO11n-seg (person),unsharp,0.88762,0.80465,58.72965
+YOLO11n-seg (person),full_pipeline,0.88281,0.79624,61.62066

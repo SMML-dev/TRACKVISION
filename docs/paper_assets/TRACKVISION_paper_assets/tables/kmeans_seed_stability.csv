@@ -1,0 +1,6 @@
+preprocessing,Dice_range_between_seeds,IoU_range_between_seeds,Hausdorff_range_px_between_seeds
+clahe,0.00473,0.00335,1.6135
+full_pipeline,0.0217,0.01429,1.64757
+median,0.01075,0.00634,0.24551
+raw,0.0143,0.00986,1.25593
+unsharp,0.01295,0.00736,1.53678
