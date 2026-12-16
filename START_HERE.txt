@@ -1,0 +1,18 @@
+TRACKVISION QUICK START (Windows PowerShell)
+
+1) Open this folder in Antigravity / VS Code / terminal.
+2) Use Python 3.11.
+3) Run:
+   py -3.11 -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   python -m pip install --upgrade pip
+   pip install -r requirements.txt
+4) Launch:
+   streamlit run app.py
+5) Upload a short pedestrian video; keep the three default preprocessing operations enabled; choose ByteTrack; click Start TRACKVISION.
+
+Segmentation benchmark (downloads ~51 MB Penn-Fudan dataset):
+   python scripts/download_pennfudan.py
+   python scripts/benchmark_segmentation.py --split test --seeds 11,22,33
+
+First YOLO run downloads yolo11n-seg.pt. CPU works but is slower; GPU is recommended.

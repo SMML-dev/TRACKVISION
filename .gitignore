@@ -1,0 +1,64 @@
+﻿# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# IDE and temporary files
+.vscode/
+.idea/
+~$*
+*.tmp
+*.log
+
+# Model weights and generated videos
+*.pt
+*.pth
+*.onnx
+*.mp4
+*.avi
+*.mov
+
+# Downloaded datasets
+data/PennFudanPed/
+data/pennfudan/*
+!data/pennfudan/splits_seed42.csv
+
+# Downloaded archives
+*.zip
+
+# Local test videos and test data
+Tests/
+
+# Runtime outputs: exclude by default
+outputs/*
+!outputs/.gitkeep
+
+# Preserve benchmark results
+!outputs/segmentation_benchmark.csv
+!outputs/segmentation_benchmark_summary.csv
+
+# Preserve ablation study
+!outputs/ablation_study/
+outputs/ablation_study/*
+!outputs/ablation_study/ablation_summary.csv
+!outputs/ablation_study/ablation_per_image.csv
+!outputs/ablation_study/ablation_report.txt
+!outputs/ablation_study/figures/
+outputs/ablation_study/figures/*
+!outputs/ablation_study/figures/*.png
+
+# Preserve error analysis
+!outputs/error_analysis/
+outputs/error_analysis/*
+!outputs/error_analysis/*.png
+!outputs/error_analysis/*.csv
+
+data/raw/PennFudanPed/
+.agents/
+
+.agents/

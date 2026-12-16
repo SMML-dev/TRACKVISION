@@ -1,0 +1,57 @@
+TRACKVISION - ABLATION STUDY
+=================================================================
+
+Experimental design:
+- Fixed Penn-Fudan test split, seed 42.
+- Original images are the baseline.
+- One preprocessing technique is changed at a time.
+- Full pipeline combines median, CLAHE and unsharp masking.
+- K-means results are averaged across seeds 11, 22 and 33.
+- Differences are paired by image.
+
+Metric interpretation:
+- Dice and IoU: higher is better.
+- Hausdorff: lower is better.
+- Positive Dice/IoU changes indicate improvement.
+- Positive Hausdorff improvement indicates reduction.
+
+
+=================================================================
+METHOD: Otsu
+=================================================================
+preprocessing  Dice_mean  Dice_change_vs_raw  IoU_mean  IoU_change_vs_raw  Hausdorff_mean  Hausdorff_improvement_px
+          raw    0.26090             0.00000   0.15958            0.00000       237.83997                   0.00000
+       median    0.24928            -0.01161   0.15256           -0.00702       237.89666                  -0.05670
+        clahe    0.30862             0.04773   0.19030            0.03072       243.60165                  -5.76169
+      unsharp    0.26109             0.00020   0.15975            0.00016       237.87066                  -0.03069
+full_pipeline    0.29022             0.02933   0.17760            0.01801       243.56239                  -5.72242
+
+=================================================================
+METHOD: Watershed
+=================================================================
+preprocessing  Dice_mean  Dice_change_vs_raw  IoU_mean  IoU_change_vs_raw  Hausdorff_mean  Hausdorff_improvement_px
+          raw    0.19182             0.00000   0.11987            0.00000       241.73693                   0.00000
+       median    0.18219            -0.00963   0.11225           -0.00762       235.61485                   6.12208
+        clahe    0.26426             0.07244   0.16223            0.04236       227.94930                  13.78763
+      unsharp    0.18977            -0.00205   0.11810           -0.00177       241.69689                   0.04004
+full_pipeline    0.23809             0.04627   0.14546            0.02559       236.67873                   5.05820
+
+=================================================================
+METHOD: K-means
+=================================================================
+preprocessing  Dice_mean  Dice_change_vs_raw  IoU_mean  IoU_change_vs_raw  Hausdorff_mean  Hausdorff_improvement_px
+          raw    0.27669             0.00000   0.17487            0.00000       224.92326                   0.00000
+       median    0.27456            -0.00213   0.17348           -0.00139       225.39436                  -0.47110
+        clahe    0.32015             0.04346   0.20226            0.02740       233.87392                  -8.95066
+      unsharp    0.28015             0.00346   0.17736            0.00249       225.77465                  -0.85138
+full_pipeline    0.30666             0.02997   0.19178            0.01691       233.39981                  -8.47654
+
+=================================================================
+METHOD: YOLO11n-seg (person)
+=================================================================
+preprocessing  Dice_mean  Dice_change_vs_raw  IoU_mean  IoU_change_vs_raw  Hausdorff_mean  Hausdorff_improvement_px
+          raw    0.88771             0.00000   0.80463            0.00000        61.28568                   0.00000
+       median    0.88972             0.00200   0.80751            0.00288        60.88282                   0.40285
+        clahe    0.88935             0.00163   0.80700            0.00237        56.44462                   4.84106
+      unsharp    0.88762            -0.00010   0.80465            0.00002        58.72965                   2.55603
+full_pipeline    0.88281            -0.00490   0.79624           -0.00839        61.62066                  -0.33498

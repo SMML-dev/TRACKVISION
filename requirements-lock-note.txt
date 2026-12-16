@@ -1,0 +1,3 @@
+For a reproducible final submission, after installing the environment, export exact resolved versions with:
+    pip freeze > requirements-frozen.txt
+Keep requirements.txt as the portable top-level dependency list.
